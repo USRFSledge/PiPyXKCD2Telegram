@@ -1,0 +1,31 @@
+# xkcd2telegram configuration
+# Copy to /opt/xkcd2telegram/config.toml and fill in the blanks.
+# Contains the bot token: keep it private (chmod 640, see README).
+
+bot_token = "123456:PASTE-YOUR-TOKEN-FROM-BOTFATHER"
+
+# The channel to post in: "@publicchannelname" or the numeric id (e.g. -1001234567890).
+# The bot must be an administrator of the channel, with permission to post.
+chat_id = "@CHANGE_ME_xkcd"
+
+# What to do the very first time (no state file yet):
+#   "latest" = post the newest comic right away (a good test), "none" = stay silent until the next one
+# first_run = "latest"
+
+# state_file = "/var/lib/xkcd2telegram/state.json"
+# request_timeout_seconds = 20
+
+
+# ---------------------------------------------------------------------------
+# Backfill: also post the OLD comics, a few per day, oldest first, until you are caught up.
+# Off by default. See the README for how long a given pace takes.
+# ---------------------------------------------------------------------------
+# backfill = true
+# backfill_start = 1             # first old comic to post
+# backfill_until = 3335          # last old comic = the number BEFORE the first comic that was posted live
+# backfill_time = "08:00"       # local time of the day's first post
+# backfill_end_time = "22:00"    # local time of the day's last post; several per day are spread evenly in between
+# backfill_per_day = 1           # 1 per day = about 9 years for 3335 comics; 4 = 08:00, 12:40, 17:20, 22:00
+# backfill_chat_id = "@my_xkcd_archive"   # optional: another channel for the archive (default: chat_id)
+# backfill_label = "#archive"    # shown at the end of archive captions, "" = none
+# timezone = "Europe/Amsterdam"  # used for the backfill times

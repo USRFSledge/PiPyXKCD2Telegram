@@ -1,0 +1,26 @@
+[Unit]
+Description=Post new xkcd comics to Telegram
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=xkcd2telegram
+Group=xkcd2telegram
+ExecStart=/usr/bin/python3 /opt/xkcd2telegram/xkcd2telegram.py --config /opt/xkcd2telegram/config.toml
+Environment=PYTHONUNBUFFERED=1
+TimeoutStartSec=120
+
+# systemd creates /var/lib/xkcd2telegram, owned by the service user, for the state file.
+StateDirectory=xkcd2telegram
+
+# Sandboxing
+MemoryMax=100M
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes

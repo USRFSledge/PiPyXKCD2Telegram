@@ -1,0 +1,12 @@
+[Unit]
+Description=Check for new xkcd comics every 30 minutes
+
+[Timer]
+# At minute 0 and 30 of every hour, plus up to 2 minutes of random delay.
+# (No Persistent=true on purpose: it would write a timestamp file on every run, and a missed
+# run does not matter because the next check is at most 30 minutes away.)
+OnCalendar=*:0/30
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target
